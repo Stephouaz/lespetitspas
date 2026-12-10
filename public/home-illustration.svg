@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="t">
+  <title id="t">Une petite crèche sous un ciel de nuages, avec un chemin de petits pas</title>
+  <rect width="800" height="500" fill="#F0F4F8"/>
+  <!-- Soleil -->
+  <circle cx="650" cy="110" r="52" fill="#F48FB1" opacity="0.85"/>
+  <!-- Nuages -->
+  <g fill="#FFFFFF">
+    <ellipse cx="170" cy="110" rx="70" ry="34"/>
+    <ellipse cx="225" cy="92" rx="52" ry="40"/>
+    <ellipse cx="270" cy="115" rx="56" ry="30"/>
+    <ellipse cx="470" cy="70" rx="48" ry="24"/>
+    <ellipse cx="510" cy="58" rx="40" ry="30"/>
+    <ellipse cx="545" cy="74" rx="40" ry="22"/>
+  </g>
+  <!-- Colline -->
+  <path d="M0 380 Q200 300 400 350 T800 330 V500 H0 Z" fill="#80CBC4"/>
+  <path d="M0 430 Q250 380 500 420 T800 410 V500 H0 Z" fill="#80CBC4" opacity="0.6"/>
+  <!-- Crèche -->
+  <g transform="translate(470 220)">
+    <rect x="0" y="70" width="190" height="120" rx="12" fill="#FFFFFF"/>
+    <path d="M-15 80 L95 0 L205 80 Z" fill="#9FA8DA"/>
+    <rect x="78" y="120" width="36" height="70" rx="18" fill="#9FA8DA"/>
+    <rect x="22" y="100" width="38" height="34" rx="8" fill="#F0F4F8" stroke="#9FA8DA" stroke-width="4"/>
+    <rect x="132" y="100" width="38" height="34" rx="8" fill="#F0F4F8" stroke="#9FA8DA" stroke-width="4"/>
+    <circle cx="95" cy="48" r="14" fill="#FFFFFF"/>
+    <path d="M95 41 a5 5 0 0 1 7 7 l-7 7 l-7 -7 a5 5 0 0 1 7 -7 Z" fill="#F48FB1"/>
+  </g>
+  <!-- Petits pas -->
+  <g fill="#1A237E" opacity="0.75">
+    <g transform="translate(90 455) rotate(-20)"><ellipse rx="9" ry="14"/><circle cx="-6" cy="-19" r="3"/><circle cx="0" cy="-21" r="3"/><circle cx="6" cy="-19" r="3"/></g>
+    <g transform="translate(150 430) rotate(-25)"><ellipse rx="9" ry="14"/><circle cx="-6" cy="-19" r="3"/><circle cx="0" cy="-21" r="3"/><circle cx="6" cy="-19" r="3"/></g>
+    <g transform="translate(215 445) rotate(-35)"><ellipse rx="9" ry="14"/><circle cx="-6" cy="-19" r="3"/><circle cx="0" cy="-21" r="3"/><circle cx="6" cy="-19" r="3"/></g>
+    <g transform="translate(275 412) rotate(-40)"><ellipse rx="9" ry="14"/><circle cx="-6" cy="-19" r="3"/><circle cx="0" cy="-21" r="3"/><circle cx="6" cy="-19" r="3"/></g>
+    <g transform="translate(345 420) rotate(-50)"><ellipse rx="9" ry="14"/><circle cx="-6" cy="-19" r="3"/><circle cx="0" cy="-21" r="3"/><circle cx="6" cy="-19" r="3"/></g>
+    <g transform="translate(400 388) rotate(-55)"><ellipse rx="9" ry="14"/><circle cx="-6" cy="-19" r="3"/><circle cx="0" cy="-21" r="3"/><circle cx="6" cy="-19" r="3"/></g>
+    <g transform="translate(465 400) rotate(-65)"><ellipse rx="9" ry="14"/><circle cx="-6" cy="-19" r="3"/><circle cx="0" cy="-21" r="3"/><circle cx="6" cy="-19" r="3"/></g>
+  </g>
+</svg>
