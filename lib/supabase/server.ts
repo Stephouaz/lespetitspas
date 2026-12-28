@@ -1,11 +1,15 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 
 import { getSupabaseEnv } from "./env";
 
 // Client Supabase côté serveur : composants serveur, Server Actions et routes.
 // Pour savoir qui est connecté, utiliser supabase.auth.getUser(), jamais getSession().
 export async function createClient() {
+  // Toujours au moment de la visite, jamais pendant la préparation à l'avance
+  // de la page : Supabase lit l'heure pour vérifier la session (Date.now()).
+  await connection();
   const { url, anonKey } = getSupabaseEnv();
   const cookieStore = await cookies();
 
