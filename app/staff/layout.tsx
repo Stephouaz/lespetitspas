@@ -1,9 +1,8 @@
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { AppHeader } from "@/components/app-header";
 import { LoadingState } from "@/components/loading-state";
-import { getCurrentProfile, homePathFor } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 
 // Espace réservé au rôle « staff » : vérification côté serveur à chaque page
 export default function StaffLayout({ children }: LayoutProps<"/staff">) {
@@ -17,9 +16,7 @@ export default function StaffLayout({ children }: LayoutProps<"/staff">) {
 }
 
 async function StaffGuard({ children }: { children: React.ReactNode }) {
-  const profile = await getCurrentProfile();
-  if (!profile) redirect("/login");
-  if (profile.role !== "staff") redirect(homePathFor(profile.role));
+  const profile = await requireRole("staff");
 
   return (
     <>

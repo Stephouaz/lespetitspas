@@ -1,9 +1,8 @@
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { AppHeader } from "@/components/app-header";
 import { LoadingState } from "@/components/loading-state";
-import { getCurrentProfile, homePathFor } from "@/lib/auth";
+import { requireRole } from "@/lib/auth";
 
 // Espace réservé au rôle « parent » : vérification côté serveur à chaque page
 export default function ParentLayout({ children }: LayoutProps<"/parent">) {
@@ -17,9 +16,7 @@ export default function ParentLayout({ children }: LayoutProps<"/parent">) {
 }
 
 async function ParentGuard({ children }: { children: React.ReactNode }) {
-  const profile = await getCurrentProfile();
-  if (!profile) redirect("/login");
-  if (profile.role !== "parent") redirect(homePathFor(profile.role));
+  const profile = await requireRole("parent");
 
   return (
     <>

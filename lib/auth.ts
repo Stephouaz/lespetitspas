@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 import { createClient } from "@/lib/supabase/server";
 
 export type Role = "staff" | "parent";
@@ -39,4 +41,14 @@ export async function getCurrentProfile(): Promise<CurrentProfile | null> {
 // Espace d'accueil de chaque rôle
 export function homePathFor(role: Role) {
   return role === "staff" ? "/staff" : "/parent";
+}
+
+// Garde à appeler dans chaque layout ET chaque page protégée : Next.js prépare
+// la page en même temps que le layout, la vérification du layout seule ne suffit pas.
+// Sans connexion : /login. Mauvais rôle : l'espace de son propre rôle.
+export async function requireRole(role: Role): Promise<CurrentProfile> {
+  const profile = await getCurrentProfile();
+  if (!profile) redirect("/login");
+  if (profile.role !== role) redirect(homePathFor(profile.role));
+  return profile;
 }
