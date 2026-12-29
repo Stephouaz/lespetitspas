@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ChildDetail } from "@/components/child-detail";
 import { requireRole } from "@/lib/auth";
 import type { ChildSummary, Section } from "@/lib/children";
-import { isValidDay, noumeaDay, noumeaDayBounds } from "@/lib/dates";
+import { formatTime, isValidDay, noumeaDay, noumeaDayBounds } from "@/lib/dates";
 import type { ChildEvent, EventType } from "@/lib/events";
 import { createClient } from "@/lib/supabase/server";
 
@@ -98,6 +98,7 @@ export default async function StaffChildPage({ params, searchParams }: PageProps
       events={events}
       day={requested}
       today={today}
+      loadedAt={formatTime(new Date())}
     />
   );
 }

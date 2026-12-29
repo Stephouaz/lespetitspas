@@ -5,6 +5,7 @@ import { ChildAvatar } from "@/components/child-avatar";
 import { DayPicker } from "@/components/day-picker";
 import { EventFormDialog } from "@/components/event-form-dialog";
 import { EventTimeline } from "@/components/event-timeline";
+import { LastUpdate } from "@/components/last-update";
 import { SectionBadge } from "@/components/section-badge";
 import { Card } from "@/components/ui/card";
 import type { ChildSummary } from "@/lib/children";
@@ -20,10 +21,11 @@ export type ChildDetailProps = {
   events: ChildEvent[];
   day: string;
   today: string;
+  loadedAt: string;
 };
 
 // Mise en page de la fiche enfant (US-03) ; les données viennent de la page
-export function ChildDetail({ child, allergies, medicationAuthorized, parentNames, unread, events, day, today }: ChildDetailProps) {
+export function ChildDetail({ child, allergies, medicationAuthorized, parentNames, unread, events, day, today, loadedAt }: ChildDetailProps) {
   const isToday = day === today;
   const requested = day;
   const addEventButton = (
@@ -135,6 +137,7 @@ export function ChildDetail({ child, allergies, medicationAuthorized, parentName
         ) : (
           <EventTimeline events={events} />
         )}
+        <LastUpdate time={loadedAt} />
       </section>
     </main>
   );
