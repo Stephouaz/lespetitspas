@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { AppHeader } from "@/components/app-header";
+import { AppShell } from "@/components/app-shell";
 import { LoadingState } from "@/components/loading-state";
 import { requireRole } from "@/lib/auth";
 
@@ -19,9 +19,8 @@ async function ParentGuard({ children }: { children: React.ReactNode }) {
   const profile = await requireRole("parent");
 
   return (
-    <>
-      <AppHeader firstName={profile.firstName} />
-      <div className="flex flex-1 flex-col">{children}</div>
-    </>
+    <AppShell space="parent" firstName={profile.firstName}>
+      {children}
+    </AppShell>
   );
 }

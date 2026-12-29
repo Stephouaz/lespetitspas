@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
+import { AppShell } from "@/components/app-shell";
 import { LoadingState } from "@/components/loading-state";
-import { StaffShell } from "@/components/staff-shell";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,8 +27,8 @@ async function StaffGuard({ children }: { children: React.ReactNode }) {
     .eq("status", "nouveau");
 
   return (
-    <StaffShell firstName={profile.firstName} newMessages={count ?? 0}>
+    <AppShell space="staff" firstName={profile.firstName} newMessages={count ?? 0}>
       {children}
-    </StaffShell>
+    </AppShell>
   );
 }

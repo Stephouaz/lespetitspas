@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { describeEvent, EVENT_TYPE_LABELS, type ChildEvent, type EventType } from "@/lib/events";
 
 // Icône et couleur par type (charte « Nuage »), texte toujours marine
-const typeStyles: Record<EventType, { icon: LucideIcon; className: string }> = {
+export const EVENT_TYPE_STYLES: Record<EventType, { icon: LucideIcon; className: string }> = {
   repas: { icon: Utensils, className: "bg-accent/35" },
   sieste: { icon: Moon, className: "bg-primary/35" },
   activite: { icon: Shapes, className: "bg-secondary/35" },
@@ -17,7 +17,7 @@ export function EventTimeline({ events }: { events: ChildEvent[] }) {
   return (
     <ol className="flex flex-col gap-4" aria-label="Événements de la journée">
       {events.map((event, index) => {
-        const { icon: Icon, className } = typeStyles[event.type];
+        const { icon: Icon, className } = EVENT_TYPE_STYLES[event.type];
         const { title, detail, time } = describeEvent(event);
         return (
           <li key={event.id} className="relative flex gap-3 sm:gap-4">

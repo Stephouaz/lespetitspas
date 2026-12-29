@@ -50,3 +50,15 @@ export function filterChildren(
       (q === "" || normalize(`${child.firstName} ${child.lastName}`).includes(q)),
   );
 }
+
+// « de Sarah », mais « d'Ana Maria » et « d'Ilyès » devant une voyelle
+// (choix validé par Stéphane le 29/12/2026, pour un français correct)
+export function withDe(name: string) {
+  return /^[aeiouyàâäéèêëîïôöùûü]/i.test(name.trim()) ? `d'${name}` : `de ${name}`;
+}
+
+// « Ana Maria », « Ana Maria et Sarah », « Ana Maria, Sarah et Ilyès »
+export function joinNames(names: string[]) {
+  if (names.length <= 1) return names.join("");
+  return `${names.slice(0, -1).join(", ")} et ${names[names.length - 1]}`;
+}

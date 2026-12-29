@@ -72,3 +72,48 @@ export function describeEvent(event: ChildEvent): { title: string; detail: strin
       };
   }
 }
+
+// Colonnes lues pour afficher un événement (sans l'auteur)
+export const EVENT_COLUMNS =
+  "id, child_id, author_id, type, note, created_at, meal_moment, meal_quality, nap_start, nap_end, nap_quality, activity_name, medication_name, medication_dose, medication_time, incident_type, incident_severity";
+
+export type EventRow = {
+  id: string;
+  child_id: string;
+  author_id: string;
+  type: string;
+  note: string | null;
+  created_at: string;
+  meal_moment: string | null;
+  meal_quality: string | null;
+  nap_start: string | null;
+  nap_end: string | null;
+  nap_quality: string | null;
+  activity_name: string | null;
+  medication_name: string | null;
+  medication_dose: string | null;
+  medication_time: string | null;
+  incident_type: string | null;
+  incident_severity: string | null;
+};
+
+export function toChildEvent(row: EventRow, authorFirstName: string | null): ChildEvent {
+  return {
+    id: row.id,
+    type: row.type as EventType,
+    note: row.note,
+    createdAt: row.created_at,
+    authorFirstName,
+    mealMoment: row.meal_moment,
+    mealQuality: row.meal_quality,
+    napStart: row.nap_start,
+    napEnd: row.nap_end,
+    napQuality: row.nap_quality,
+    activityName: row.activity_name,
+    medicationName: row.medication_name,
+    medicationDose: row.medication_dose,
+    medicationTime: row.medication_time,
+    incidentType: row.incident_type,
+    incidentSeverity: row.incident_severity,
+  };
+}
