@@ -94,11 +94,8 @@ export function parseEventForm(
       data.medication_dose = required("medication_dose", DOSE_MAX, "Indiquez la dose.");
       const at = time("medication_time", "Indiquez l'heure.");
       if (isTime(at)) data.medication_time = noumeaTimeToUtc(day, at);
+      // La case est lue ici ; le refus (403) est décidé par checkMedication (lib/medication.ts)
       data.parental_consent_confirmed = fd.get("parental_consent_confirmed") === "on";
-      if (!data.parental_consent_confirmed) {
-        errors.parental_consent_confirmed =
-          "Confirmez l'autorisation parentale pour pouvoir enregistrer ce médicament.";
-      }
       break;
     }
     case "incident":

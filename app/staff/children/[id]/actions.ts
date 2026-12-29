@@ -5,6 +5,7 @@ import { refresh } from "next/cache";
 import { getCurrentProfile } from "@/lib/auth";
 import { noumeaDay } from "@/lib/dates";
 import { parseEventForm, type EventFieldErrors } from "@/lib/event-input";
+import { checkMedication } from "@/lib/medication";
 import { createClient } from "@/lib/supabase/server";
 
 export type AddEventState = {
@@ -49,12 +50,11 @@ export async function addEvent(_prev: AddEventState, formData: FormData): Promis
 
   // 4. Médicament : case cochée ET autorisation de l'enfant (US-05)
   if (parsed.data.type === "medicament") {
-    if (!parsed.data.parental_consent_confirmed) {
-      return { ok: false, status: 403, error: "Confirmez l'autorisation parentale pour enregistrer ce médicament." };
-    }
-    if (!child.medication_authorized) {
-      return { ok: false, status: 403, error: "Cet enfant n'a pas d'autorisation parentale pour les médicaments." };
-    }
+    const check = checkMedication({
+      parentalConsentConfirmed: parsed.data.parental_consent_confirmed === true,
+      childMedicationAuthorized: child.medication_authorized === true,
+    });
+    if (!check.allowed) return { ok: false, status: check.status, error: check.error };
   }
 
   // 5. Insertion : l'auteur est la personne connectée, fixé ici par le serveur
