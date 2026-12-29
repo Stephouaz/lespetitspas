@@ -2,7 +2,7 @@
 
 import { Moon, Pill, Plus, Shapes, TriangleAlert, Utensils, X, type LucideIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 
 import { addEvent, type AddEventState } from "@/app/staff/children/[id]/actions";
 import { ChoiceGroup, FieldError } from "@/components/choice-group";
@@ -131,7 +131,16 @@ function EventForm({
   }, [state, onSaved, isToday, router, pathname]);
 
   return (
-    <form action={formAction} noValidate>
+    <form
+      noValidate
+      // Envoi sans remise à zéro automatique du formulaire par React :
+      // après un refus du serveur, tout ce qui a été saisi reste affiché
+      onSubmit={(event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        startTransition(() => formAction(formData));
+      }}
+    >
       <input type="hidden" name="child_id" value={childId} />
       <DialogHeader className="flex-row items-start justify-between border-b p-6">
         <div className="flex flex-col gap-1">
