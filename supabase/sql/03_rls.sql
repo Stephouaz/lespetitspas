@@ -155,6 +155,27 @@ revoke update, delete on public.messages from authenticated;
 grant  update (status) on public.messages to authenticated;
 
 -- ---------------------------------------------------------------------
+-- 8. Verrous supplémentaires (ajoutés le 29/12/2026, accord de Stéphane)
+-- ---------------------------------------------------------------------
+-- Personne ne peut vider une table d'un coup depuis l'API (TRUNCATE ignore la RLS)
+revoke truncate on public.profiles, public.children, public.family_members,
+                   public.events, public.messages from authenticated, anon;
+
+-- rls_auto_enable() est installée par Supabase : elle active la RLS sur chaque
+-- nouvelle table. Elle n'a pas à être appelée depuis l'API (alerte du contrôle
+-- de sécurité de Supabase). Ne fait rien si la fonction n'existe pas.
+do $$
+begin
+  if exists (
+    select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname = 'rls_auto_enable'
+  ) then
+    revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
 -- Contrôle final : la RLS est active et les règles existent
 -- ---------------------------------------------------------------------
 select c.relname as table_name,

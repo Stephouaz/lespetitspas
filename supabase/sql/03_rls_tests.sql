@@ -86,8 +86,8 @@ begin
   select string_agg(first_name, ', ' order by first_name) into r from public.children;
   t := array_append(t, 'Parent 2 : enfants visibles'); a := array_append(a, 'Ilyès'); o := array_append(o, coalesce(r, '(aucun)'));
 
-  select count(*) into n from public.messages;
-  t := array_append(t, 'Parent 2 : messages de parent 1 visibles'); a := array_append(a, '0'); o := array_append(o, n::text);
+  select count(*) into n from public.messages where author_id <> v_parent2;
+  t := array_append(t, 'Parent 2 : messages d''autres parents visibles'); a := array_append(a, '0'); o := array_append(o, n::text);
 
   ---------------- Staff ----------------
   perform set_config('request.jwt.claims', json_build_object('sub', v_staff, 'role', 'authenticated')::text, true);

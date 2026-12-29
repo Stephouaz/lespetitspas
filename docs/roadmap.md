@@ -1,6 +1,6 @@
 # Road map – Les Petits Pas
 
-Mise à jour : 28/12/2026 · Source : `backlog.md` (branche `staging`) · Base de test : `lespetitspas`
+Mise à jour : 29/12/2026 · Source : `backlog.md` (branche `staging`) · Base de test : `lespetitspas`
 
 **Comment on l'utilise** : on avance une étape à la fois. À chaque étape, Claude présente ce qu'il va faire, tu valides, il travaille, puis il te montre la preuve (capture, résultat de test ou lien Vercel). On pousse sur `staging` seulement après ton accord. `main` (la production) ne bouge que par une Pull Request que tu fusionnes toi-même.
 
@@ -126,6 +126,18 @@ Claude n'exécute **rien** sur la production.
 | TECH-12 | 🤖 + 👤 | PV de recette préparé par Claude ; **la décision Go / NoGo est la tienne** |
 | TECH-13 | 👤 | Pull Request `staging` → `main` relue, puis fusionnée par toi |
 | TECH-14 | 👤 + 🤖 | Captures pour la soutenance et livrable |
+
+---
+
+## Limites connues
+
+À reprendre dans le PV de recette (TECH-12), rubrique « Réserves ».
+
+| Limite | Pourquoi | Ce qui la compense |
+|---|---|---|
+| Pas de blocage des mots de passe déjà piratés | Cette option de Supabase (vérification auprès de la liste publique « Have I Been Pwned ») n'existe que dans l'offre payante Pro | Les comptes parents sont créés par la crèche (script SQL, puis invitation à l'étape 6) ; à vérifier en recette : longueur minimale des mots de passe dans les réglages Supabase |
+
+Point réglé le 29/12/2026 : le script 03 (section 8) retire aussi le droit de vider une table d'un coup (TRUNCATE) et le droit d'appeler la fonction automatique de Supabase `rls_auto_enable()`. À l'étape 7, le script 03 complet est donc exécuté sur la production, section 8 comprise.
 
 ---
 
