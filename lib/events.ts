@@ -34,7 +34,9 @@ export const MEAL_MOMENTS: Record<string, string> = { matin: "Matin", midi: "Mid
 export const MEAL_QUALITIES: Record<string, string> = { tout: "Tout mangé", moitie: "La moitié", peu: "Peu", rien: "Rien" };
 export const NAP_QUALITIES: Record<string, string> = { calme: "Sieste calme", agitee: "Sieste agitée", reveil_precoce: "Réveil précoce" };
 export const INCIDENT_TYPES: Record<string, string> = { chute: "Chute", morsure: "Morsure", fievre: "Fièvre", autre: "Autre" };
-// « Gravité légère / modérée / urgente »
+// Libellés du formulaire (backlog : léger / modéré / urgent)
+export const INCIDENT_SEVERITY_CHOICES: Record<string, string> = { leger: "Léger", modere: "Modéré", urgent: "Urgent" };
+// Libellés de la timeline : « Gravité légère / modérée / urgente »
 export const INCIDENT_SEVERITIES: Record<string, string> = { leger: "légère", modere: "modérée", urgent: "urgente" };
 
 const label = (map: Record<string, string>, value: string | null) => (value ? map[value] ?? value : "");

@@ -92,3 +92,15 @@ export function formatDuration(start: Date | string, end: Date | string) {
   if (h === 0) return `${min} min`;
   return min === 0 ? `${h} h` : `${h} h ${String(min).padStart(2, "0")}`;
 }
+
+// Heure de Nouméa saisie (« 09:40 ») pour un jour AAAA-MM-JJ -> instant UTC (ISO)
+export function noumeaTimeToUtc(day: string, time: string) {
+  const [h, m] = time.split(":").map(Number);
+  const midnight = noumeaMidnightUtc(day).getTime();
+  return new Date(midnight + (h * 60 + m) * 60000).toISOString();
+}
+
+// Heure actuelle à Nouméa, « HH:mm » (pour préremplir un champ)
+export function noumeaNowTime(now: Date = new Date()) {
+  return formatTime(now);
+}

@@ -1,11 +1,11 @@
-import { CheckCircle2, ChevronLeft, ChevronRight, CircleSlash, MessageSquare, Plus } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, CircleSlash, MessageSquare } from "lucide-react";
 import Link from "next/link";
 
 import { ChildAvatar } from "@/components/child-avatar";
 import { DayPicker } from "@/components/day-picker";
+import { EventFormDialog } from "@/components/event-form-dialog";
 import { EventTimeline } from "@/components/event-timeline";
 import { SectionBadge } from "@/components/section-badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { ChildSummary } from "@/lib/children";
 import { formatLongDay, formatRelativeDateTime } from "@/lib/dates";
@@ -26,12 +26,13 @@ export type ChildDetailProps = {
 export function ChildDetail({ child, allergies, medicationAuthorized, parentNames, unread, events, day, today }: ChildDetailProps) {
   const isToday = day === today;
   const requested = day;
-  // Le formulaire d'ajout arrive avec US-04 (décision M4 : sur cette page)
   const addEventButton = (
-    <Button variant="action" className="h-11 px-5 text-base" disabled title="Disponible très bientôt">
-      <Plus aria-hidden="true" />
-      Ajouter un événement
-    </Button>
+    <EventFormDialog
+      childId={child.id}
+      childFirstName={child.firstName}
+      isToday={isToday}
+      medicationAuthorized={medicationAuthorized}
+    />
   );
 
   return (
