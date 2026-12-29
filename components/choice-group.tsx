@@ -26,7 +26,7 @@ export function ChoiceGroup({
               defaultChecked={defaultValue === value}
               className="peer sr-only"
             />
-            <span className="inline-flex h-10 items-center rounded-lg border bg-card px-4 text-sm peer-checked:border-foreground peer-checked:bg-primary/35 peer-checked:font-semibold peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50">
+            <span className="inline-flex h-11 items-center rounded-lg border bg-card px-4 text-sm peer-checked:border-foreground peer-checked:bg-primary/35 peer-checked:font-semibold peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50">
               {label}
             </span>
           </label>

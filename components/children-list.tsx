@@ -47,7 +47,7 @@ export function ChildrenList({ childrenList }: { childrenList: ChildSummary[] })
           />
         </div>
         <Tabs value={section} onValueChange={(value) => setSection(value as Section | "all")}>
-          <TabsList aria-label="Filtrer par section" className="h-12! w-full bg-primary/15 md:w-fit">
+          <TabsList aria-label="Filtrer par section" className="h-13! w-full bg-primary/15 md:w-fit">
             <TabsTrigger value="all" className={tabClass}>Toutes</TabsTrigger>
             {SECTIONS.map((s) => (
               <TabsTrigger key={s.value} value={s.value} className={tabClass}>

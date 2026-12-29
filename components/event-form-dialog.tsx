@@ -150,7 +150,7 @@ function EventForm({
           <DialogTitle className="font-heading text-2xl font-bold">Pour {childFirstName}</DialogTitle>
         </div>
         <DialogClose asChild>
-          <Button type="button" variant="ghost" size="icon" aria-label="Fermer">
+          <Button type="button" variant="ghost" size="icon" className="size-11" aria-label="Fermer">
             <X aria-hidden="true" />
           </Button>
         </DialogClose>
