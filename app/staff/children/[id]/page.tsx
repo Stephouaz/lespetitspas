@@ -94,7 +94,7 @@ export default async function StaffChildPage({ params, searchParams }: PageProps
       allergies={c.allergies}
       medicationAuthorized={c.medication_authorized}
       parentNames={parentNames}
-      unread={latest ? { count: unread.length, latestAuthor, latestAt: latest.created_at } : null}
+      unread={latest ? { count: unread.length, latestId: latest.id, latestAuthor, latestAt: latest.created_at } : null}
       events={events}
       day={requested}
       today={today}

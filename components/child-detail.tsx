@@ -16,7 +16,7 @@ export type ChildDetailProps = {
   allergies: string | null;
   medicationAuthorized: boolean;
   parentNames: string[];
-  unread: { count: number; latestAuthor: string | null; latestAt: string } | null;
+  unread: { count: number; latestId: string; latestAuthor: string | null; latestAt: string } | null;
   events: ChildEvent[];
   day: string;
   today: string;
@@ -86,7 +86,7 @@ export function ChildDetail({ child, allergies, medicationAuthorized, parentName
       {/* Messages non lus des parents */}
       {unread && (
         <Link
-          href="/staff/messages"
+          href={`/staff/messages?id=${unread.latestId}`}
           className="flex items-center gap-4 rounded-xl bg-secondary/25 p-4 hover:bg-secondary/35 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:p-5"
         >
           <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-card">

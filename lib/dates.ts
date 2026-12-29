@@ -104,3 +104,22 @@ export function noumeaTimeToUtc(day: string, time: string) {
 export function noumeaNowTime(now: Date = new Date()) {
   return formatTime(now);
 }
+
+const shortDayFormatter = new Intl.DateTimeFormat("fr-FR", {
+  timeZone: TIME_ZONE,
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+});
+
+// « Aujourd'hui, 08:14 », « Hier, 17:42 » ou « lun. 28 déc., 09:08 » (heure de Nouméa)
+export function formatMessageDate(date: Date | string, now: Date = new Date()) {
+  const day = noumeaDay(date);
+  const today = noumeaDay(now);
+  const [y, m, d] = today.split("-").map(Number);
+  const yesterday = new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+  const time = formatTime(date);
+  if (day === today) return `Aujourd'hui, ${time}`;
+  if (day === yesterday) return `Hier, ${time}`;
+  return `${shortDayFormatter.format(new Date(date))}, ${time}`;
+}

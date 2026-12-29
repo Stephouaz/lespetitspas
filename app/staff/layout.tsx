@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { AppHeader } from "@/components/app-header";
 import { LoadingState } from "@/components/loading-state";
+import { StaffNav } from "@/components/staff-nav";
 import { requireRole } from "@/lib/auth";
 
 // Espace réservé au rôle « staff » : vérification côté serveur à chaque page
@@ -20,7 +21,7 @@ async function StaffGuard({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <AppHeader firstName={profile.firstName} />
+      <AppHeader firstName={profile.firstName} nav={<StaffNav />} />
       <div className="flex flex-1 flex-col">{children}</div>
     </>
   );
