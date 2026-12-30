@@ -19,7 +19,7 @@ Légende : 👤 = toi (Stéphane) · 🤖 = Claude · ✅ = point de contrôle (
 | ✅ 4 – Vue équipe (Phase 5) | US-02 à US-07 | Terminé |
 | ✅ 5 – Vue parent (Phase 6) | US-08 à US-12, US-17 | Terminé (test croisé parent 1 / parent 2 : 13 vérifications OK) |
 | ⏸️ Option | US-16 (indicateur sur les cartes de l'équipe) | À faire, gardée pour plus tard |
-| ⬜ 6 – Emails et bonus (Phase 7) | TECH-07, US-13 à US-15, TECH-08 | À faire |
+| 🔄 6 – Emails et bonus (Phase 7) | TECH-07, US-13 à US-15, TECH-08 | En cours (TECH-07 terminé : envoi de test reçu le 30/12) |
 | ⬜ 7 – Base de production | TECH-05 | À faire |
 | ⬜ 8 – Tests, recette, mise en production (Phase 8) | TECH-09 à TECH-14 | À faire |
 
@@ -123,6 +123,7 @@ Sans ces réglages, le site ne peut pas se connecter à la base.
 - 👤 Créer le projet Supabase `lespetitspas-prod` (région Sydney).
 - 👤 Y exécuter les scripts de **structure seulement** (01, 02, 03), jamais les données de test.
 - 👤 Mettre les variables de production dans Vercel (Production → `lespetitspas-prod`).
+- 👤 Ajouter aussi les 2 valeurs Production restées en attente depuis TECH-07 (30/12/2026) : `SUPABASE_SERVICE_ROLE_KEY` (clé `sb_secret_` de `lespetitspas-prod`) et `NEXT_PUBLIC_APP_URL` (adresse de production), puis redéployer la production.
 
 Claude n'exécute **rien** sur la production.
 
@@ -155,4 +156,4 @@ Point réglé le 29/12/2026 : le script 03 (section 8) retire aussi le droit de 
 
 ## Prochaine action
 
-**Étape 6** : 👤 TECH-07 – crée la clé API Resend (copie-la tout de suite et garde-la en privé), puis ajoute dans Vercel les variables `RESEND_API_KEY` et `RESEND_FROM_EMAIL` (Production + Preview), ainsi que `NEXT_PUBLIC_APP_URL` et `SUPABASE_SERVICE_ROLE_KEY` pour Preview (base de test `lespetitspas`). Leurs valeurs Production seront ajoutées à l'étape 7, une fois la base `lespetitspas-prod` créée. Redéploie, puis dis-le à Claude : il présente le plan d'US-13 et US-14 sans jamais voir la clé.
+**Étape 6** : 🤖 Claude présente le plan d'US-13 (email d'invitation) et d'US-14 (notification à l'équipe). TECH-07 est terminé : clé Resend dans Vercel (Production + Preview), variables Preview en place, envoi de test reçu.
