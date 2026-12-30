@@ -1,6 +1,6 @@
 # Road map – Les Petits Pas
 
-Mise à jour : 29/12/2026 · Source : `backlog.md` (branche `staging`) · Base de test : `lespetitspas`
+Mise à jour : 30/12/2026 · Source : `backlog.md` (branche `staging`) · Base de test : `lespetitspas`
 
 **Comment on l'utilise** : on avance une étape à la fois. À chaque étape, Claude présente ce qu'il va faire, tu valides, il travaille, puis il te montre la preuve (capture, résultat de test ou lien Vercel). On pousse sur `staging` seulement après ton accord. `main` (la production) ne bouge que par une Pull Request que tu fusionnes toi-même.
 
@@ -10,8 +10,20 @@ Légende : 👤 = toi (Stéphane) · 🤖 = Claude · ✅ = point de contrôle (
 
 ## Où on en est
 
-| Fait | Détail |
-|---|---|
+| Étape | Lignes du backlog | Statut |
+|---|---|---|
+| ✅ 0 – Préparatifs | Variables, 3 comptes de test | Terminé |
+| ✅ 1 – Base de données (Phase 4) | TECH-01 à TECH-04 | Terminé (19 tests de sécurité OK) |
+| ✅ 2 – Branchement et charte | TECH-06 | Terminé |
+| ✅ 3 – Connexion | US-01 | Terminé |
+| ✅ 4 – Vue équipe (Phase 5) | US-02 à US-07 | Terminé |
+| ✅ 5 – Vue parent (Phase 6) | US-08 à US-12, US-17 | Terminé (test croisé parent 1 / parent 2 : 13 vérifications OK) |
+| ⏸️ Option | US-16 (indicateur sur les cartes de l'équipe) | À faire, gardée pour plus tard |
+| ⬜ 6 – Emails et bonus (Phase 7) | TECH-07, US-13 à US-15, TECH-08 | À faire |
+| ⬜ 7 – Base de production | TECH-05 | À faire |
+| ⬜ 8 – Tests, recette, mise en production (Phase 8) | TECH-09 à TECH-14 | À faire |
+
+---|---|
 | ✅ Tables, index, règles automatiques | Script 01, exécuté par toi le 22/11 |
 | ✅ Trigger d'inscription (profil `parent` automatique) | Script 02, exécuté par toi le 09/12 |
 | ✅ Scripts 00, 01 et 02 rangés dans `supabase/sql/` | Commit `07140c3`, TECH-01 et TECH-02 passés à `En cours` |
@@ -143,4 +155,4 @@ Point réglé le 29/12/2026 : le script 03 (section 8) retire aussi le droit de 
 
 ## Prochaine action
 
-**Étape 0** : dès que les variables et les 3 comptes sont en place, dis-le à Claude. Il vérifie, puis lance l'étape 1.
+**Étape 6** : 👤 TECH-07 – crée la clé API Resend (copie-la tout de suite et garde-la en privé), puis ajoute dans Vercel les variables `RESEND_API_KEY` et `RESEND_FROM_EMAIL` (Production + Preview), ainsi que `NEXT_PUBLIC_APP_URL` et `SUPABASE_SERVICE_ROLE_KEY` pour Preview (base de test `lespetitspas`). Leurs valeurs Production seront ajoutées à l'étape 7, une fois la base `lespetitspas-prod` créée. Redéploie, puis dis-le à Claude : il présente le plan d'US-13 et US-14 sans jamais voir la clé.
