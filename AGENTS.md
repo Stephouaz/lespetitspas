@@ -76,10 +76,10 @@ Les dossiers qui n'existent pas encore seront créés au fil des phases, avec ce
 - ShadCN : bibliothèque Radix, preset Nova (`"style": "radix-nova"` dans `components.json`).
 - pnpm (gestionnaire de paquets) ; Node 22 dans la session en ligne.
 - Supabase : base de données, authentification, règles RLS (`@supabase/supabase-js`, `@supabase/ssr`). Projet `lespetitspas` = local et staging ; projet `lespetitspas-prod` = production.
-- Resend : emails, expéditeur de test `onboarding@resend.dev` (envoie uniquement vers l'adresse du compte Resend et ses alias +).
+- Resend : emails, expéditeur de test `onboarding@resend.dev` (envoie uniquement vers l'adresse exacte du compte Resend, pas vers ses alias + : vérifié le 31/12/2026, erreur 403 de Resend). Sur le staging, `EMAIL_TEST_RECIPIENT` redirige tous les emails vers cette adresse.
 - Playwright : tests de parcours.
 - Hébergement Vercel : branche `staging` = Preview (tests), branche `main` = Production.
-- Variables d'environnement (noms exacts, valeurs jamais dans le code) : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (garde ce nom même si Supabase parle de « publishable key »), `NEXT_PUBLIC_APP_URL`, `SUPABASE_SERVICE_ROLE_KEY` (serveur uniquement), `RESEND_API_KEY`, `RESEND_FROM_EMAIL`.
+- Variables d'environnement (noms exacts, valeurs jamais dans le code) : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (garde ce nom même si Supabase parle de « publishable key »), `NEXT_PUBLIC_APP_URL`, `SUPABASE_SERVICE_ROLE_KEY` (serveur uniquement), `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `EMAIL_TEST_RECIPIENT` (Preview uniquement : adresse exacte du compte Resend ; ignorée en production par le code).
 - Comptes de test pour les tests automatiques (noms exacts) : `TEST_STAFF_EMAIL`, `TEST_STAFF_PASSWORD`, `TEST_PARENT1_EMAIL`, `TEST_PARENT1_PASSWORD`, `TEST_PARENT2_EMAIL`, `TEST_PARENT2_PASSWORD`.
 - Toute nouvelle variable (par exemple pour le webhook d'invitation en Phase 7) : propose son nom à Stéphane avant de l'utiliser.
 
