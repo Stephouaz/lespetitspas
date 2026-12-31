@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-import { getSupabaseEnv } from "./env";
+import { getSupabaseEnv } from "@/lib/supabase/env";
 
 // Client Supabase « admin » : il CONTOURNE les règles RLS. Serveur uniquement.
 // Réservé aux 3 usages prévus par AGENTS.md (section 11) :
