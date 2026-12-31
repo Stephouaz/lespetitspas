@@ -1,8 +1,10 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { after } from "next/server";
 
 import { getCurrentProfile } from "@/lib/auth";
+import { notifyStaffOfNewMessage } from "@/lib/notify-staff";
 import { parseMessageForm, type MessageFieldErrors } from "@/lib/message-input";
 import { createClient } from "@/lib/supabase/server";
 
@@ -40,15 +42,23 @@ export async function sendMessage(_prev: SendMessageState, formData: FormData): 
   }
 
   // 4. Enregistrement : auteur et statut « nouveau » fixés ici par le serveur
-  const { error } = await supabase.from("messages").insert({
-    child_id: parsed.childId,
-    author_id: profile.id,
-    content: parsed.content,
-    status: "nouveau",
-  });
+  const { data: inserted, error } = await supabase
+    .from("messages")
+    .insert({
+      child_id: parsed.childId,
+      author_id: profile.id,
+      content: parsed.content,
+      status: "nouveau",
+    })
+    .select("children(first_name)")
+    .single();
   if (error) return { ok: false, status: 500, error: "Votre message n'a pas pu être envoyé. Réessayez." };
 
-  // TODO Phase 7 : envoyer un email Resend au staff ici
+  // 5. Email à l'équipe (US-14), après la réponse : le parent n'attend pas l'envoi,
+  // et un échec d'envoi ne remet jamais en cause le message enregistré.
+  const rel = inserted.children as { first_name: string } | { first_name: string }[] | null;
+  const childFirstName = (Array.isArray(rel) ? rel[0]?.first_name : rel?.first_name) ?? "votre enfant";
+  after(() => notifyStaffOfNewMessage(profile.firstName, childFirstName));
 
   refresh();
   return { ok: true, sentAt: Date.now() };
